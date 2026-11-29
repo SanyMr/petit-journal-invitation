@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Règles de confidentialité · Mon petit journal</title>
+<meta name="description" content="Règles de confidentialité de l'application Mon petit journal, par Tsukimame.">
+<style>
+/* VOICE: doux et clair, comme l'app ; IDEA: une page de carnet ; COLOUR: rose sakura, encre prune ; TYPE: system sans ; LAYOUT: une colonne lisible */
+:root{color-scheme:light dark;--bg:light-dark(#fdeff3,#1f1b2e);--card:light-dark(#fffaf6,#2a2440);--ink:light-dark(#3b2a35,#f4e9f1);--mut:light-dark(#8a7080,#b7a8c2);--acc:light-dark(#c2557a,#f0a0bb);--line:light-dark(#f2d3dd,#3d3556)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+.card{background:var(--card);border-radius:22px;padding:22px clamp(18px,4vw,34px);box-shadow:0 2px 0 var(--line);margin:0 0 18px}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.15;margin:.2em 0 .3em;text-wrap:balance}
+h2{font-size:20px;margin:1.6em 0 .4em;color:var(--acc)}
+h2:first-of-type{margin-top:.6em}
+p,li{margin:.4em 0}
+ul{padding-inline-start:1.2em}
+.meta{color:var(--mut);font-size:14px;margin:0}
+.lang{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+.lang a{display:inline-block;padding:9px 16px;border-radius:999px;background:var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.sum{border-inline-start:4px solid var(--acc);padding:4px 0 4px 14px;margin:14px 0}
+a{color:var(--acc)}
+.jp{color:var(--mut);font-size:.8em;margin-inline-start:6px}
+footer{text-align:center;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+
+<section class="card" id="fr" lang="fr">
+<h1>Règles de confidentialité <span class="jp">プライバシー</span></h1>
+<p class="meta">Application « Mon petit journal » · par Tsukimame · Dernière mise à jour : 29 novembre 2026</p>
+<div class="lang"><a href="#fr">Français</a><a href="#en">English</a></div>
+
+<div class="sum">
+<p><b>En bref :</b> ton journal t'appartient. Il reste sur ton téléphone, chiffré. Il n'y a ni compte obligatoire, ni publicité, ni outil de statistiques ou de suivi. Nous ne vendons et ne partageons aucune donnée. Rien ne quitte ton téléphone sans que tu l'aies choisi.</p>
+</div>
+
+<h2>Qui sommes-nous</h2>
+<p>« Mon petit journal » est développé par Tsukimame, développeur indépendant. Pour toute question sur tes données : <a href="mailto:contact.tsukimame@gmail.com">contact.tsukimame@gmail.com</a>.</p>
+
+<h2>Ce qui reste sur ton téléphone</h2>
+<p>Tout ce que tu crées dans l'application est enregistré uniquement sur ton téléphone : pages et humeurs, photos et stickers, livres et lectures, citations, mots notés, habitudes, tâches, jardin, récompenses et réglages.</p>
+<ul>
+<li>Ces données sont <b>chiffrées</b> (AES-256). La clé est protégée par le coffre sécurisé d'Android (Android Keystore, et la puce StrongBox quand ton téléphone en a une).</li>
+<li>Tu peux protéger l'application par un code ou ton empreinte. Ton empreinte n'est jamais lue par l'application : c'est Android qui la vérifie.</li>
+<li>Les captures d'écran de l'application sont bloquées par défaut.</li>
+<li>Nous n'avons aucun accès à ces données. Si tu désinstalles l'application, elles sont effacées du téléphone.</li>
+</ul>
+
+<h2>Sauvegarde sur Google Drive (si tu l'actives)</h2>
+<p>Tu peux choisir de sauvegarder ton journal sur <b>ton propre</b> Google Drive. Pour cela, tu te connectes avec ton compte Google.</p>
+<ul>
+<li>L'application n'a accès qu'aux fichiers qu'elle a elle-même créés sur ton Drive (autorisation Google « drive.file ») : elle ne voit pas tes autres fichiers.</li>
+<li>Les sauvegardes (journal, étagère, photos des albums) sont <b>chiffrées</b> avec une clé de sauvegarde, protégée par ta <b>clé de secours</b> personnelle. Sans cette clé, personne ne peut les lire, ni Google, ni nous.</li>
+<li>Si tu actives l'option « copie lisible dans Google Docs », une copie <b>non chiffrée</b> de ton journal et de tes livres est créée dans ton Drive pour que tu puisses la lire. Tu peux la désactiver à tout moment.</li>
+<li>Les livres EPUB que tu importes sont copiés tels quels dans ton Drive.</li>
+<li>Ces fichiers sont stockés par Google selon ses propres <a href="https://policies.google.com/privacy?hl=fr">règles de confidentialité</a>. Tu peux les supprimer quand tu veux depuis ton Drive, et arrêter la sauvegarde dans l'application.</li>
+</ul>
+
+<h2>Définitions du Wiktionnaire</h2>
+<p>Quand tu demandes la définition d'un mot noté pendant une lecture, l'application envoie <b>ce mot</b> (et sa langue) au Wiktionnaire, géré par la Wikimedia Foundation. Comme pour toute page web, Wikimedia voit l'adresse IP de la connexion. Rien d'autre n'est envoyé : ni ton journal, ni le livre, ni la phrase. Voir les <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/fr">règles de confidentialité de Wikimedia</a>.</p>
+
+<h2>Fonction « Amis » (quand elle est disponible dans ta version)</h2>
+<p>Cette fonction est facultative. Si tu l'utilises, tu te connectes avec Google et un petit profil est enregistré sur les serveurs Google Firebase pour que tes amis le voient :</p>
+<ul>
+<li>ton pseudo et ton code ami, ta mascotte et ses accessoires ;</li>
+<li>ta série de jours, si tu as écrit aujourd'hui, l'activité de ta semaine et le nombre de tes tampons ;</li>
+<li>l'aperçu de ton jardin (décorations, visiteurs) ;</li>
+<li>ce que tu envoies volontairement à tes amis : petits mots, réponses aux questions partagées, défis à deux, vœux et pétales.</li>
+</ul>
+<p><b>Le contenu de ton journal n'est jamais partagé.</b> Tu peux signaler un message et supprimer ton compte Amis à tout moment depuis l'application. Cela efface ton profil et tes échanges.</p>
+
+<h2>Notifications</h2>
+<p>Les rappels et notifications sont programmés directement sur ton téléphone. Ils ne passent par aucun serveur.</p>
+
+<h2>Partages et exports</h2>
+<p>Quand tu exportes un PDF, une image ou un fichier de sauvegarde, ou que tu partages quelque chose, c'est toi qui choisis l'application de destination. Nous ne recevons rien.</p>
+
+<h2>Âge</h2>
+<p>L'application est destinée aux personnes de 13 ans et plus.</p>
+
+<h2>Tes droits</h2>
+<p>Comme tes données restent sur ton téléphone et dans ton propre Drive, tu les contrôles directement : tu peux les consulter, les exporter et les supprimer à tout moment. Pour toute demande liée à la fonction Amis, ou pour toute question (droit d'accès, de rectification ou d'effacement selon le RGPD), écris à <a href="mailto:contact.tsukimame@gmail.com">contact.tsukimame@gmail.com</a>. Tu peux aussi contacter la CNIL.</p>
+
+<h2>Changements</h2>
+<p>Si ces règles changent, la nouvelle version sera publiée sur cette page avec sa date de mise à jour.</p>
+</section>
+
+<section class="card" id="en" lang="en">
+<h1>Privacy policy <span class="jp">プライバシー</span></h1>
+<p class="meta">“Mon petit journal” app · by Tsukimame · Last updated: November 29, 2026</p>
+<div class="lang"><a href="#fr">Français</a><a href="#en">English</a></div>
+
+<div class="sum">
+<p><b>In short:</b> your diary belongs to you. It stays on your phone, encrypted. There is no required account, no ads, and no analytics or tracking tools. We do not sell or share any data. Nothing leaves your phone unless you choose it.</p>
+</div>
+
+<h2>Who we are</h2>
+<p>“Mon petit journal” is developed by Tsukimame, an independent developer. For any question about your data: <a href="mailto:contact.tsukimame@gmail.com">contact.tsukimame@gmail.com</a>.</p>
+
+<h2>What stays on your phone</h2>
+<p>Everything you create in the app is stored only on your phone: pages and moods, photos and stickers, books and readings, quotes, saved words, habits, tasks, garden, rewards and settings.</p>
+<ul>
+<li>This data is <b>encrypted</b> (AES-256). The key is protected by Android's secure vault (Android Keystore, and the StrongBox chip when your phone has one).</li>
+<li>You can lock the app with a code or your fingerprint. The app never reads your fingerprint: Android checks it.</li>
+<li>Screenshots of the app are blocked by default.</li>
+<li>We have no access to this data. If you uninstall the app, it is erased from the phone.</li>
+</ul>
+
+<h2>Google Drive backup (if you turn it on)</h2>
+<p>You can choose to back up your diary to <b>your own</b> Google Drive by signing in with your Google account.</p>
+<ul>
+<li>The app can only access the files it created in your Drive (Google “drive.file” permission): it cannot see your other files.</li>
+<li>Backups (diary, shelf, album photos) are <b>encrypted</b> with a backup key protected by your personal <b>recovery key</b>. Without it, nobody can read them: not Google, not us.</li>
+<li>If you turn on the “readable copy in Google Docs” option, an <b>unencrypted</b> copy of your diary and books is created in your Drive so you can read it. You can turn it off at any time.</li>
+<li>EPUB books you import are copied as they are to your Drive.</li>
+<li>These files are stored by Google under its own <a href="https://policies.google.com/privacy">privacy policy</a>. You can delete them from your Drive at any time and stop the backup in the app.</li>
+</ul>
+
+<h2>Wiktionary definitions</h2>
+<p>When you look up the definition of a word saved while reading, the app sends <b>that word</b> (and its language) to Wiktionary, run by the Wikimedia Foundation. As with any web page, Wikimedia sees the connection's IP address. Nothing else is sent: not your diary, the book or the sentence. See the <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy">Wikimedia privacy policy</a>.</p>
+
+<h2>“Friends” feature (when available in your version)</h2>
+<p>This feature is optional. If you use it, you sign in with Google and a small profile is stored on Google Firebase servers so your friends can see it:</p>
+<ul>
+<li>your nickname and friend code, your mascot and its accessories;</li>
+<li>your day streak, whether you wrote today, your week's activity and your number of stamps;</li>
+<li>a preview of your garden (decorations, visitors);</li>
+<li>what you choose to send your friends: short notes, answers to shared questions, two-person challenges, wishes and petals.</li>
+</ul>
+<p><b>The content of your diary is never shared.</b> You can report a message and delete your Friends account at any time from the app, which erases your profile and exchanges.</p>
+
+<h2>Notifications</h2>
+<p>Reminders and notifications are scheduled directly on your phone. They do not go through any server.</p>
+
+<h2>Sharing and exports</h2>
+<p>When you export a PDF, an image or a backup file, or share something, you choose the destination app. We receive nothing.</p>
+
+<h2>Age</h2>
+<p>The app is intended for people aged 13 and over.</p>
+
+<h2>Your rights</h2>
+<p>Since your data stays on your phone and in your own Drive, you control it directly: you can view, export and delete it at any time. For any request about the Friends feature, or any question (access, rectification or erasure under the GDPR), write to <a href="mailto:contact.tsukimame@gmail.com">contact.tsukimame@gmail.com</a>.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be published on this page with its update date.</p>
+</section>
+
+<footer>Mon petit journal · Tsukimame 月豆 · <a href="mailto:contact.tsukimame@gmail.com">contact.tsukimame@gmail.com</a></footer>
+</main>
+</body>
+</html>
