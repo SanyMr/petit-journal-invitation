@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Une invitation sur Mon petit journal ✿</title>
-<meta name="description" content="Une amie t'invite sur Mon petit journal, le journal intime kawaii à la japonaise.">
+<title>Une invitation sur Hibiyori ✿</title>
+<meta name="description" content="Une amie t'invite sur Hibiyori, le journal intime kawaii à la japonaise.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
@@ -38,12 +38,12 @@ svg.oni{width:110px;height:110px;margin:0 auto;display:block;animation:hop 2.6s 
 <main class="card" id="card" aria-live="polite">
   <div class="hanko" aria-hidden="true">日記</div>
   <svg class="oni" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="93" rx="30" ry="5" fill="#000" opacity=".1"/><path d="M50 10C59 10 92 64 90 76C88 89 12 89 10 76C8 64 41 10 50 10Z" fill="#fff" stroke="#e9cfd8" stroke-width="2.5"/><rect x="33" y="64" width="34" height="24" rx="4" fill="#33413a"/><circle cx="40" cy="48" r="3.6" fill="#4b3a47"/><circle cx="60" cy="48" r="3.6" fill="#4b3a47"/><ellipse cx="33" cy="56" rx="5" ry="3" fill="#f7b8c8"/><ellipse cx="67" cy="56" rx="5" ry="3" fill="#f7b8c8"/><path d="M45 55q5 5 10 0" stroke="#4b3a47" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
-  <h1 id="title">Une amie t'invite sur <b>Mon petit journal</b> ✿</h1>
+  <h1 id="title">Une amie t'invite sur <b>Hibiyori</b> ✿</h1>
   <p id="lead">Écrivez chacune votre journal, encouragez-vous avec des petits mots et visitez vos jardins japonais. Vos pages restent toujours secrètes.</p>
   <div class="code"><span id="code">······</span><button class="copy" id="copy" type="button">Copier</button></div>
   <a class="btn" id="open" href="#">Ouvrir dans l'appli</a>
   <div class="how"><b>Tu n'as pas encore l'appli ?</b>
-    <ol><li>Installe <b>Mon petit journal</b> (bientôt sur le Play Store ✿ en attendant, demande le fichier à ton amie).</li><li>Reviens sur cette page et touche « Ouvrir dans l'appli ».</li><li>Ou entre le code ci-dessus dans l'onglet <b>Amis</b>.</li></ol></div>
+    <ol><li>Installe <b>Hibiyori</b> (bientôt sur le Play Store ✿ en attendant, demande le fichier à ton amie).</li><li>Reviens sur cette page et touche « Ouvrir dans l'appli ».</li><li>Ou entre le code ci-dessus dans l'onglet <b>Amis</b>.</li></ol></div>
   <p class="small">Cette page ne stocke rien : le code est seulement écrit dans le lien que ton amie t'a envoyé.</p>
 </main>
 <script>
@@ -54,7 +54,7 @@ svg.oni{width:110px;height:110px;margin:0 auto;display:block;animation:hop 2.6s 
   var card=document.getElementById("card");
   if(code.length!==6){card.classList.add("err");document.getElementById("title").textContent="Oups, ce lien d'invitation est incomplet";document.getElementById("lead").textContent="Demande à ton amie de te renvoyer son lien, ou de te donner son code ami à 6 caractères.";document.getElementById("open").style.display="none";document.getElementById("code").textContent="······";return}
   document.getElementById("code").textContent=code;
-  if(name){var t=document.getElementById("title");t.textContent="";t.append(name+" t'invite sur ");var b=document.createElement("b");b.textContent="Mon petit journal";t.append(b," ✿")}
+  if(name){var t=document.getElementById("title");t.textContent="";t.append(name+" t'invite sur ");var b=document.createElement("b");b.textContent="Hibiyori";t.append(b," ✿")}
   var path="ami/"+code+(name?"?n="+encodeURIComponent(name):""),android=/android/i.test(navigator.userAgent);
   var open=document.getElementById("open");
   open.href=android?"intent://"+path+"#Intent;scheme=petitjournal;package=com.petitjournal.nikki;end":"petitjournal://"+path;
