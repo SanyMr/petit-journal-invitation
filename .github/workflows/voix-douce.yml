@@ -1,0 +1,37 @@
+name: Voix douce (paquet)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/voix_douce_pack.py', '.github/workflows/voix-douce.yml']
+permissions:
+  contents: write
+jobs:
+  paquet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Construire
+        run: |
+          pip install -q onnx numpy sherpa-onnx==1.13.8
+          curl -sSL -o f.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2
+          mkdir f && tar -xjf f.tar.bz2 -C f --strip-components=1
+          python tools/voix_douce_pack.py f pkg
+          python - <<'PY'
+          import sherpa_onnx
+          D='pkg'
+          for L,sid,t in [('fr',7,"Il était une fois une maison aux volets bleus."),('en-us',1,'Once upon a time.'),('es',5,'Había una vez.')]:
+              k=sherpa_onnx.OfflineTtsKokoroModelConfig(model=D+'/model.onnx',voices=D+'/voices.bin',tokens=D+'/tokens.txt',data_dir=D+'/espeak-ng-data',lexicon=D+'/lexicon-us-en.txt' if L=='en-us' else '',lang=L)
+              n=len(sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(kokoro=k,num_threads=2),max_num_sentences=1)).generate(t,sid=sid,speed=1).samples)
+              print(L,n); assert n>8000
+          PY
+          cd pkg && zip -q -r -6 ../hibiyori-voix-douce-v2.zip . && cd .. && ls -la hibiyori-voix-douce-v2.zip
+      - name: Publier
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          if gh release view voix-douce-v2 >/dev/null 2>&1; then
+            gh release upload voix-douce-v2 hibiyori-voix-douce-v2.zip --clobber
+          else
+            gh release create voix-douce-v2 hibiyori-voix-douce-v2.zip --title "Voix douce v2" --notes "Kokoro v1.0 (Apache 2.0) préparé pour Hibiyori : convolutions int8 (poids seulement), reste en fp16, 14 voix, prononciation de 6 langues."
+          fi
